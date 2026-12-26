@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@isaxn/bailyes?style=flat-square&label=npm)](https://www.npmjs.com/package/@isaxn/bailyes)
 
-[Repository](https://github.com/isaxn/baileys) · [Interactive Documentation](docs/index.html) · [Issues](https://github.com/isaxn/baileys/issues) · [WhatsApp Channel](https://whatsapp.com/channel/0029Vb8Fj4S1iUxiJPyKFh1U)
+[Repository](https://github.com/isaxn/baileys) · [Interactive Documentation](docs/index.html) · [Issues](https://github.com/isaxn/baileys/issues) · [WhatsApp Channel](https://whatsapp.com/channel/0029Vb7M8VA05MUkehrqcl3J)
 
 </div>
 
@@ -440,7 +440,7 @@ Pada base uji coba terpisah, gunakan `npm test` untuk smoke test, lalu `npm star
 | Repository | [isaxn/baileys](https://github.com/isaxn/baileys) |
 | Laporan bug | [GitHub Issues](https://github.com/isaxn/baileys/issues) |
 | Versi terpublikasi | [npm: @isaxn/bailyes](https://www.npmjs.com/package/@isaxn/bailyes) |
-| Pembaruan dan pengumuman | [Saluran WhatsApp](https://whatsapp.com/channel/0029Vb8Fj4S1iUxiJPyKFh1U) |
+| Pembaruan dan pengumuman | [Saluran WhatsApp](https://whatsapp.com/channel/0029Vb7M8VA05MUkehrqcl3J) |
 
 Ikuti Saluran WhatsApp untuk memperoleh pengumuman rilis, catatan perubahan, dan informasi pengembangan. Untuk laporan bug, sertakan versi library, versi Node.js/npm, langkah reproduksi, serta log yang telah disamarkan. Jangan sertakan session, token, nomor pribadi, atau kode pairing.
 
