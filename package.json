@@ -1,47 +1,106 @@
 {
   "name": "@isaxn/bailyes",
-  "version": "2.2.0",
-  "description": "WhatsApp Bot Framework built on Baileys, with QR and pairing code login, a built-in contact/chat/message store, and a modular interactive message builder (Button, ButtonV2, Carousel, AIRich).",
-  "main": "./src/index.js",
-  "exports": "./src/index.js",
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "test": "node test/basic.test.js"
-  },
-  "files": [
-    "src",
-    "README.md",
-    "LICENSE"
+  "type": "module",
+  "version": "7.2.3",
+  "description": "Isaxn/bailyes 7.2.3 preview: configurable MemorySync, dual proto inspector and developer toolkit",
+  "keywords": [
+    "baileys",
+    "whatsapp",
+    "whatsapp-web",
+    "whatsapp-api",
+    "typescript",
+    "signal-protocol",
+    "automation"
   ],
-  "author": "isan",
-  "license": "MIT",
+  "homepage": "https://github.com/Isaxn/bailyes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/USERNAME/bailyes.git"
+    "url": "git+https://github.com/Isaxn/bailyes.git"
   },
-  "homepage": "https://github.com/USERNAME/bailyes#readme",
-  "bugs": {
-    "url": "https://github.com/USERNAME/bailyes/issues"
-  },
-  "keywords": [
-    "whatsapp",
-    "bot",
-    "baileys",
-    "whatsapp-bot",
-    "framework",
-    "pairing-code",
-    "store"
+  "funding": [
+    "https://purpshell.dev/sponsor",
+    "https://github.com/sponsors/jlucaso1",
+    "https://github.com/sponsors/vinikjkkj"
   ],
-  "dependencies": {
-    "baileys": "7.0.0-rc13",
-    "pino": "^9.0.0",
-    "qrcode-terminal": "^0.12.0",
-    "sharp": "^0.35.0",
-    "fluent-ffmpeg": "^2.1.2"
+  "license": "MIT",
+  "author": "Rajeh Taher",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "WAProto",
+    "engine-requirements.js",
+    "README.md",
+    "LICENSE",
+    "README-ISAXN.md",
+    "framework",
+    "src",
+    "upstream",
+    "test",
+    "index.cjs",
+    "README-MIGRATION.md",
+    "README-DEV.md"
+  ],
+  "scripts": {
+    "preinstall": "node ./engine-requirements.js",
+    "test": "node --test test/*.test.js",
+    "test:offline": "node --test test/developer.test.js"
   },
-  "publishConfig": {
-    "access": "public"
+  "dependencies": {
+    "@cacheable/node-cache": "^1.4.0",
+    "@hapi/boom": "^9.1.3",
+    "async-mutex": "^0.5.0",
+    "long": "^5.2.3",
+    "lru-cache": "^11.1.0",
+    "pino": "^9.6",
+    "protococktail": "3.1058448691.0",
+    "baileys-core": "0.6.1",
+    "libsignal": "7.0.1",
+    "ws": "^8.21.0",
+    "protobufjs": "^8.8.1",
+    "qrcode": "^1.5.4",
+    "fluent-ffmpeg": "^2.1.3"
+  },
+  "peerDependencies": {
+    "audio-decode": "^2.1.3 || ^3.0.0 || ^4.0.0",
+    "better-sqlite3": "^11.0.0 || ^12.11.1",
+    "jimp": "^1.6.1",
+    "link-preview-js": "^3.0.0 || ^4.0.4",
+    "sharp": "*"
+  },
+  "peerDependenciesMeta": {
+    "audio-decode": {
+      "optional": true
+    },
+    "better-sqlite3": {
+      "optional": true
+    },
+    "jimp": {
+      "optional": true
+    },
+    "link-preview-js": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./index.cjs"
+    },
+    "./WAProto": {
+      "types": "./WAProto/index.d.ts",
+      "default": "./WAProto/index.js"
+    },
+    "./framework": "./framework/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*",
+    "./WAProto/*": "./WAProto/*"
   }
 }

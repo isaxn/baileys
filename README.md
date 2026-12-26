@@ -1,312 +1,70 @@
-# @isaxn/bailyes
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/readme-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/readme-banner-light.png">
+    <img alt="Baileys, the TypeScript library for the WhatsApp Web API. Recommended for production by the Baileys maintainer: Polymorfa." src="https://raw.githubusercontent.com/WhiskeySockets/Baileys/refs/heads/master/Media/readme-banner-light.png">
+  </picture>
+</h1>
 
-Framework WhatsApp bot berbasis [`baileys@7.0.0-rc13`](https://www.npmjs.com/package/baileys), dengan:
+> **Tip:** Baileys is back in active development. See the [project status](https://baileys.wiki/status) for the December 2026 release run and who maintains it.
 
-- Login QR **dan** pairing code
-- Auto-reconnect yang tidak kehilangan event setelah socket diganti
-- `Store` bawaan (kontak, chat, pesan, metadata grup) — pengganti `makeInMemoryStore` yang sudah dihapus dari Baileys
-- Cara panggil simpel satu-fungsi lewat `bx` (`bx.button`, `bx.list`, `bx.card`, `bx.rich`, `bx.richText`, `bx.livePhoto`, `bx.liveThumbnail`, `bx.linkPreview`)
-- 100% bisa dipakai lewat `require(...)`, tidak perlu ESM
+Baileys is a TypeScript library (with a Rust core) for interacting with the WhatsApp Web API.
 
-## Instalasi
+Join the WhiskeySockets Discord community via the link: https://whiskey.so/discord
 
-Gunakan Node.js 20 atau lebih baru.
+# Usage
 
-```bash
-npm install @isaxn/bailyes sharp
-```
-
-Paket ini memuat `baileys@7.0.0-rc13` secara dinamis di dalam. Baileys 7
-menggunakan ESM, tetapi aplikasi bot tetap dapat memakai
-`require("@isaxn/bailyes")` seperti biasa.
-
-```js
-const bailyes = require("@isaxn/bailyes");
-const { Bailyes, bx, Store } = bailyes;
-```
-
-## Quick start — bot sederhana
-
-```js
-const { Bailyes } = require("@isaxn/bailyes");
-
-const bot = new Bailyes({
-  auth: "auth",
-  prefix: ["!", "."]
-});
-
-bot.command("ping", async (ctx) => {
-  await ctx.reply("pong");
-});
-
-bot.onFramework("ready", () => console.log("Bot connected"));
-
-bot.start();
-```
-
-Menjalankan `node bot.js` akan menampilkan QR code di terminal secara default.
-
-## Login dengan pairing code
-
-```js
-const bot = new Bailyes({
-  auth: "auth",
-  pairingCode: true,
-  phoneNumber: "6281234567890"
-});
-
-bot.onFramework("pairing-code", (code) => {
-  console.log("Masukkan kode ini di WhatsApp:", code);
-});
-
-bot.start();
-```
-
-## Referensi semua fungsi
-
-### `Bailyes` — class utama bot
-
-```js
-new Bailyes(options)
-```
-
-| Opsi | Default | Keterangan |
-|---|---|---|
-| `auth` | `"auth"` | folder penyimpanan sesi login |
-| `prefix` | `["!"]` | array prefix command |
-| `cooldown` | `0` | jeda antar pesan per-chat (ms), `0` = nonaktif |
-| `pairingCode` | `false` | pakai kode pairing, bukan QR |
-| `phoneNumber` | `null` | wajib diisi kalau `pairingCode: true` |
-| `store` | `{}` | opsi `Store`, atau `false` untuk matikan |
-| `reconnectDelay` | `3000` | delay dasar reconnect (ms) |
-| `maxReconnectDelay` | `30000` | batas atas delay reconnect (ms) |
-| `maxReconnectAttempts` | `0` | `0` = tidak dibatasi |
-
-Method:
-
-- `bot.on(event, fn)` — dengarkan event mentah dari Baileys (`messages.upsert`, `chats.update`, dst)
-- `bot.onFramework(event, fn)` — dengarkan event framework: `ready`, `qr`, `pairing-code`, `close`, `logged-out`, `error`, `message`
-- `bot.command(name | [names], fn)` — daftarkan command
-- `bot.action(id | [ids], fn)` — tangani ID balasan dari `bx.button`, `bx.list`, atau tombol reply pada `bx.card`
-- `bot.hear(stringOrRegex, fn)` — respons tanpa prefix
-- `bot.start()` — mulai koneksi, return `sock`
-- `bot.stop()` — putus koneksi & hentikan autosave `Store`
-- `bot.store` — getter ke instance `Store` yang aktif
-- `bot.sock` — instance socket Baileys aktif setelah `ready`
-
-### `bx` — pemanggilan cepat satu fungsi
-
-- `bx.button(sock, jid, { title, subtitle, body, footer, thumbnail, media, buttons, contextInfo, options })` — Button V2 berbasis `buttonsMessage`; `thumbnail` ditempatkan melalui header `locationMessage`
-- `bx.list(sock, jid, { title, body, footer, sections: [{ title, highlight, rows: [{ header, title, description, id }] }], contextInfo, options })`
-- `bx.card(sock, jid, { body, footer, cards: [{ title, subtitle, body, footer, image, video, buttons: [{ type: "url"|"call"|"copy"|"reply", text, value }] }], contextInfo, options })`
-- `bx.rich(sock, jid, { title, text, code: { language, content }, table, tip, options })` — pesan AIRich asli dari protokol Baileys 7
-- `bx.richText(sock, jid, { title, text, code: { language, content }, table, tip, options })` — fallback teks WhatsApp standar
-- `bx.linkPreview(sock, jid, { text, link, title, description, thumbnail, options })`
-- `bx.livePhoto(sock, jid, { image, video, options })` — kirim gambar yang otomatis "hidup" jadi video singkat saat ditekan, mirip Live Photo di iPhone
-- `bx.liveThumbnail(sock, jid, { key, text, link, title, description, images: [...], size, interval, loops, quality })` — edit pesan berulang dengan thumbnail link-preview yang berganti-ganti
-
-Contoh mengirim tombol:
-
-```js
-const { bx } = require("@isaxn/bailyes");
-
-await bx.button(bot.sock, "6281234567890@s.whatsapp.net", {
-  title: "Menu",
-  subtitle: "Pilih layanan",
-  body: "Silakan pilih:",
-  footer: "Isaxn Bailyes",
-  thumbnail: "https://picsum.photos/seed/menu/600/600",
-  buttons: [
-    { type: "reply", text: "Cek profil", id: "profile" },
-    { type: "reply", text: "Bantuan", id: "help" }
-  ]
-});
-```
-
-`buttons` wajib berupa array. Jika `type` tidak ditulis, tombol dianggap sebagai
-`reply`, sehingga format ringkas `{ text, id }` tetap dapat digunakan.
-`thumbnail` bukan tombol lokasi. Gambar tersebut dibungkus sebagai
-`buttonsMessage.locationMessage.jpegThumbnail` dengan `title` sebagai `name`
-dan `subtitle` sebagai `address`.
-
-Contoh `bx.rich()`:
-
-```js
-await bx.rich(ctx.sock, ctx.chat, {
-  title: "Asisten",
-  text: "Ini contoh pesan yang pasti tampil di WhatsApp.",
-  code: {
-    language: "javascript",
-    content: "console.log('halo dari bailyes')"
-  },
-  table: [
-    ["Menu", "Status"],
-    ["Ping", "Aktif"],
-    ["Profil", "Aktif"]
-  ],
-  tip: "Ketik !menu untuk melihat semua perintah",
-  options: { quoted: ctx.msg }
-});
-```
-
-`bx.rich()` memakai `richResponseMessage` yang sudah tersedia di protokol
-Baileys 7 RC13. Untuk fallback teks WhatsApp standar, gunakan `bx.richText()`
-dengan objek konfigurasi yang sama.
-
-Contoh mengirim tombol dari dalam command:
-
-```js
-bot.command("menu", async (ctx) => {
-  await bx.button(ctx.sock, ctx.chat, {
-    title: "Menu Bot",
-    subtitle: "Pilih layanan",
-    body: "Pilih menu:",
-    thumbnail: "https://picsum.photos/seed/menu-bot/600/600",
-    buttons: [
-      { type: "reply", text: "Produk", id: "products" },
-      { type: "reply", text: "Kontak", id: "contact" }
-    ],
-    options: { quoted: ctx.msg }
-  });
-});
-
-bot.action("products", async (ctx) => {
-  await ctx.reply("Kamu memilih Produk");
-});
-
-bot.action("contact", async (ctx) => {
-  await ctx.reply("Kamu memilih Kontak");
-});
-
-```
-
-ID pada `buttons`, `rows`, dan tombol bertipe `reply` akan masuk ke `ctx.action`.
-Daftarkan ID tersebut menggunakan `bot.action(id, handler)`. Respons interaktif lama
-yang dikirim sebagai `buttonsResponseMessage`, `templateButtonReplyMessage`, atau
-`listResponseMessage`, serta respons native-flow dari button/list/card, semuanya dibaca.
-
-### `AIRich` — rich response ala AI
-
-```js
-const { AIRich } = require("@isaxn/bailyes");
-
-bot.command("airich", async (ctx) => {
-  const msg = new AIRich(ctx.sock)
-    .addText("Fiora Sylvie")
-    .addCode("javascript", 'console.log("Hello World")')
-    .addTable([
-      ["Nama", "Umur"],
-      ["Fiora", "20"],
-      ["Sylvie", "21"]
-    ]);
-
-  await msg.send(ctx.chat, { quoted: ctx.msg });
-});
-```
-
-Builder juga menyediakan `.setTitle()`, `.setFooter()`, `.setContextInfo()`,
-`.addSource()`, `.addReels()`, `.addImage()`, `.addVideo()`, `.addProduct()`,
-`.addPost()`, `.addTip()`, `.addSuggest()`, `.addSubmessage()`,
-`.addSection()`, `.build()`, dan `.send()`.
-
-### `Toolkit` — util media (static, tidak perlu instance)
-
-- `Toolkit.extractIE(text, opts)` — parser `[teks](url)` untuk tautan/sitasi/latex
-- `Toolkit.waitAllPromises(input)` — resolve semua Promise bersarang di dalam objek/array
-- `Toolkit.resize(buffer, x, y, fit?)` — resize gambar pakai `sharp`
-- `Toolkit.fetchBuffer(url, fetchOpts?, { silent })` — unduh jadi `Buffer`
-- `Toolkit.toUrl(sock, buffer|url, mediaType)` — upload ke server WA, hasil URL
-- `Toolkit.resolveMedia(sock, media, mediaType, opts)` — serba-bisa: url/buffer/base64 -> url/buffer/base64
-- `Toolkit.getMp4Duration(buffer, { silent })` — durasi video dari buffer mp4
-- `Toolkit.getMp4Preview(buffer, { time, result, resize, width, height, silent })` — screenshot frame video jadi gambar
-
-### `Store` — memory kontak, chat, pesan
-
-```js
-new Store({ file, autosaveInterval, maxMessagesPerChat })
-```
-
-- `store.bind(ev)` — dipanggil otomatis oleh `WAClient`/`Bailyes`
-- `store.getName(jid)` — nama kontak (fallback ke nomor)
-- `store.getContact(jid)` / `store.getChat(jid)` / `store.getGroupMetadata(jid)`
-- `store.loadMessage(jid, id)` — ambil pesan lama dari memory (berguna untuk quoted/anti-delete)
-- `store.upsertContact(obj)` / `store.upsertChat(obj)` / `store.upsertMessage(msg)` / `store.upsertGroupMetadata(obj)`
-- `store.toJSON()` / `store.fromJSON(data)`
-- `store.writeToFile(path?)` / `store.readFromFile(path?)`
-- `store.stop()` — hentikan autosave
-
-### `Context` (`ctx`) — wrapper pesan masuk di dalam `bot.command()`/`bot.hear()`
-
-Properti: `ctx.sock`, `ctx.msg`, `ctx.chat`, `ctx.sender`, `ctx.isGroup`, `ctx.isLid`, `ctx.fromMe`, `ctx.text`, `ctx.command`, `ctx.args`, `ctx.action`, `ctx.actionType`, `ctx.interactiveResponse`, `ctx.isImage`, `ctx.isVideo`, `ctx.isAudio`, `ctx.isSticker`, `ctx.isDocument`, `ctx.isVN`
-
-Method:
-
-- `ctx.getName(jid?)` — nama kontak lewat `Store`
-- `ctx.getProfilePicture(jid?)` — url foto profil, `null` kalau gagal (termasuk `@lid`)
-- `ctx.downloadMedia(folder?)` — unduh media pesan masuk ke disk
-- `ctx.reply(text, opts?)` — balas teks
-- `ctx.replyButtons(text, buttons, footer?, opts?)` — balas dengan buttonsMessage cepat
-- `ctx.react(emoji)` — kirim reaksi ke pesan
-
-### `WAClient` — koneksi tingkat rendah (dipakai `Bailyes` di dalam)
-
-```js
-new WAClient(options)
-  .connect()
-  .stop()
-```
-
-Event: `open`, `close`, `qr`, `pairing-code`, `logged-out`, `error`, plus semua event Baileys asli (`messages.upsert`, `chats.update`, dst) diteruskan langsung.
-
-Event `close` mengirim objek ringkas `{ statusCode, reason, message }`. Untuk kode `515`, nilai `message` berisi `Oops, koneksi terputus. Mencoba menyambungkan ulang...`, sehingga cukup tampilkan:
-
-```js
-bot.onFramework("close", ({ message }) => console.log(message));
-```
-
-Error mentah masih tersedia melalui properti `error` bila benar-benar diperlukan untuk debugging, tetapi tidak ikut tercetak saat objek `close` ditampilkan dengan `console.log`.
-
-### `Handler` / `Events` — dipakai internal oleh `Bailyes`
-
-- `new Handler(prefix)` — `.command(name, fn)`, `.action(id, fn)`, `.hear(pattern, fn)`, `.handle(ctx)`
-- `new Events()` — `.on(event, fn)`, `.off(event, fn)`, `.emit(event, data)`
-
-### `bind(sock)` / `sendLinkPreview`
-
-- `bind(sock)` — tempel `sock.sendLinkPreview(jid, text, link, title, description, thumbnail, opts)`, otomatis dipanggil `Bailyes.start()`
-- `sendLinkPreview(sock, jid, { text, link, title, description, thumbnail, options })` — versi fungsi berdiri sendiri, dipakai juga oleh `bx.linkPreview`
-
-## Perbaikan dari versi sebelumnya
-
-- **`require()` sekarang benar-benar berfungsi** tanpa perlu build step terpisah (`dist/`), karena Baileys (ESM) di-load lewat `import()` dinamis yang di-cache, dipanggil dari dalam fungsi `async` — bukan `import` statis yang bikin `require()` gagal.
-- **Pairing code** ditambahkan (`pairingCode: true` + `phoneNumber`), sebelumnya hanya QR.
-- **Reconnect tidak lagi memutus listener command** — sebelumnya `sock.ev.on("messages.upsert", ...)` didaftarkan sekali di `start()`, jadi setelah reconnect (socket baru), listener lama menunjuk ke socket basi. Sekarang event diteruskan lewat `WAClient` (EventEmitter sendiri) yang stabil lintas reconnect.
-- **Log koneksi kode `515` diringkas** menjadi pesan yang mudah dibaca tanpa memenuhi console dengan stack error.
-- **Respons button/list/card sekarang terbaca** — ID respons interaktif diekstrak ke `ctx.action` dan dapat ditangani langsung lewat `bot.action(id, fn)`.
-- **Reconnect lebih aman** — event socket lama diabaikan dan timer reconnect dibersihkan ketika bot dihentikan.
-- **Store/memory kontak dibuat manual** (`Store`) karena Baileys tidak lagi menyediakan `makeInMemoryStore` bawaan.
-- **`@lid` dan JID lain yang gagal diambil foto profilnya** tidak lagi melempar exception — `ctx.getProfilePicture()` mengembalikan `null` dengan aman lewat try/catch.
-- **Dependency dipindahkan dari `@whiskeysockets/baileys` ke `baileys@7.0.0-rc13`** dan minimum Node.js dinaikkan ke versi 20.
-- **AIRich asli diaktifkan kembali** karena Baileys 7 RC13 sudah membawa skema `AIRichResponseMessage`; payload divalidasi melalui proto sebelum dikirim.
-- File tunggal 2600+ baris dipecah jadi modul-modul kecil per tanggung jawab supaya gampang di-maintain dan tidak saling tabrak saat diedit.
-- Ditambahkan `bx` — cara panggil satu fungsi yang ringkas, plus fitur baru `bx.livePhoto` dan `bx.liveThumbnail`.
-
-## Saran update selanjutnya
-
-- **Plugin loader otomatis** — folder `plugins/` di-scan, tiap file otomatis jadi command.
-- **Anti-delete berbasis `Store`** — dengarkan `messages.delete`, kirim ulang isi pesan lama pakai `store.loadMessage()`.
-- **Rate limiter per-command** — `cooldown` sekarang masih per-chat global, bisa dibuat per-command per-user.
-- **Poll message builder** — `bx.poll(sock, jid, { question, options })`.
-- **Session multi-akun** — `SessionManager` untuk jalankan banyak `Bailyes` instance sekaligus (multi-nomor).
-- **Backend `Store` opsional ke SQLite** — biar tidak makan RAM untuk bot dengan banyak chat/pesan.
-- **Webhook/HTTP bridge** — endpoint HTTP kecil biar bot bisa dikontrol dari luar.
-
-## Testing
-
-```bash
-npm test
-```
-
-## Lisensi
-
-MIT — lihat `LICENSE`.
+> **For production, I recommend [Polymorfa](https://polymorfa.com).** I'm Rajeh ([@purpshell](https://github.com/purpshell)), a Baileys maintainer and Polymorfa's co-founder. It hosts your WhatsApp connections and keeps up with protocol changes for you. Baileys stays open source under WhiskeySockets. [Why I recommend it](https://baileys.wiki/production).
+
+You may refer to the https://baileys.wiki guide.
+
+To migrate to v7.0.x: https://baileys.wiki/migration/v7
+
+To migrate to v7.1.x: https://baileys.wiki/migration/v7-1-0
+
+To migrate to v7.2.x: https://baileys.wiki/migration/v7-2-0
+
+For users who are under 7.0.1, **[upgrade](https://github.com/WhiskeySockets/Baileys/releases/tag/v7.0.2) immediately** as any version below 7.0.1 is vulnerable to multiple GHSAs. [View all advisories](https://github.com/WhiskeySockets/Baileys/security/advisories). 
+
+# Docs, Protocol Browser & AI Agents
+
+- [baileys.wiki/llms.txt](https://baileys.wiki/llms.txt): index of the documentation for AI agents.
+- [baileys.wiki/mcp](https://baileys.wiki/mcp): MCP server that searches the documentation.
+- [Sentinel Protocol Browser](https://sentinel.polymorfa.com/protocol/explorer?kind=proto-message): free public browser for WhatsApp Web's protobuf messages and MEX queries, run by Polymorfa.
+- [Project status](https://baileys.wiki/status): who maintains Baileys and how releases are made.
+- [Run Baileys in production](https://baileys.wiki/production): self-hosting checklist and managed option.
+
+# Sponsor
+
+If you'd like to financially support this project, you can do so by supporting the current maintainer [here](https://purpshell.dev/sponsor).
+
+# Disclaimer
+> **Caution:** This project is not affiliated, associated, authorized, endorsed by, or in any way officially connected with WhatsApp or any of its subsidiaries or its affiliates.
+> The official WhatsApp website can be found at whatsapp.com. "WhatsApp" as well as related names, marks, emblems and images are registered trademarks of their respective owners.
+>
+> The maintainers of Baileys do not in any way condone the use of this application in practices that violate the Terms of Service of WhatsApp. The maintainers of this application call upon the personal responsibility of its users to use this application in a fair way, as it is intended to be used.
+> Use at your own discretion. Do not spam people with this. We discourage any stalkerware, bulk or automated messaging usage.
+
+# License
+Copyright (c) 2026 Rajeh Taher/WhiskeySockets
+
+Licensed under the MIT License:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Thus, the maintainers of the project can't be held liable for any potential misuse of this project.
