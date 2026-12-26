@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dokumentasi developer Isaxn/bailyes 7.2.3 Preview.">
+<title>ISAXN/BAILYES · Developer Documentation</title>
+<style>
+:root{color-scheme:dark;--bg:#0b101b;--surface:#101826;--surface2:#151f2f;--ink:#e9edf8;--muted:#aebbd1;--accent:#80e0c7;--violet:#ba9bff;--border:#283649;--code:#080d17;--shadow:0 10px 35px #0003}
+[data-theme=light]{color-scheme:light;--bg:#f6f8fb;--surface:#fff;--surface2:#edf2f8;--ink:#142236;--muted:#52627a;--accent:#096b57;--violet:#6533b7;--border:#d5deeb;--code:#e9eff6;--shadow:0 10px 35px #20364b12}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;font:16px/1.66 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}a{color:var(--accent);text-underline-offset:4px}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button{cursor:pointer;white-space:nowrap}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+.top{position:sticky;z-index:5;top:0;display:flex;align-items:center;gap:18px;padding:14px max(20px,calc((100% - 1440px)/2));background:var(--surface);border-bottom:1px solid var(--border)}.wordmark{color:var(--ink);font-weight:850;letter-spacing:.02em;white-space:nowrap;text-decoration:none}.wordmark em{font-style:normal;color:var(--violet)}.top-links{margin-left:auto;display:flex;gap:18px;align-items:center}.top-links a{text-decoration:none;font-weight:600;font-size:.88rem}.theme,.copy,.quiet,.tab{border:1px solid var(--border);background:var(--surface2);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:.82rem;font-weight:650}.theme:hover,.copy:hover,.quiet:hover,.tab:hover{border-color:var(--accent)}.top-search{flex:1;max-width:350px;position:relative}.top-search input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:.87rem}
+.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;padding:32px 24px 72px}.sidebar{position:sticky;top:93px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:8px 8px 25px 0}.sidebar h2{font-size:.73rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:8px 0 12px}.sidebar a{display:block;color:var(--muted);text-decoration:none;font-size:.86rem;padding:7px 10px;margin:2px 0;border-left:2px solid transparent;border-radius:0 5px 5px 0}.sidebar a:hover,.sidebar a.active{color:var(--accent);border-left-color:var(--accent);background:var(--surface2)}main{min-width:0;max-width:1120px}.hero{overflow:hidden;border:1px solid var(--border);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}.hero img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;background:#080d17}.hero-body{padding:28px 30px}.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}.hero h1{font-size:clamp(1.75rem,4vw,3.1rem);letter-spacing:-.035em;line-height:1.1;margin:8px 0 12px}.hero p{color:var(--muted);max-width:760px;margin:0 0 18px}.actions{display:flex;flex-wrap:wrap;gap:10px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:8px;font-size:.86rem;font-weight:700;text-decoration:none}.primary{background:var(--accent);color:var(--bg)}.secondary{color:var(--ink);border:1px solid var(--border);background:var(--surface2)}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 26px}.fact{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}.fact strong{display:block;font-size:1.25rem;line-height:1.25;color:var(--accent)}.fact span{display:block;font-size:.82rem;color:var(--muted);margin-top:5px}
+.doc-section{padding:30px 0;border-bottom:1px solid var(--border);scroll-margin-top:70px}.doc-section h2,.lab h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 16px}.doc-section h3{margin:25px 0 10px;font-size:1.1rem;color:var(--violet)}.doc-section p,.doc-section li{max-width:85ch}.doc-section ul{padding-left:22px}.doc-section li{margin:5px 0}.doc-section code,.lab code{font-family:ui-monospace,Consolas,monospace;font-size:.87em;background:var(--surface2);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.note{border-left:3px solid var(--violet);background:var(--surface);padding:14px 16px;margin:16px 0;color:var(--muted);border-radius:0 8px 8px 0}.codebox{border:1px solid var(--border);overflow:hidden;background:var(--code);border-radius:10px;margin:12px 0 20px}.codehead{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--surface2);color:var(--muted);font-size:.8rem;font-weight:650}.codebox pre{margin:0;padding:16px;overflow:auto;color:var(--ink);font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:4}.codebox pre code{padding:0;background:transparent;font-size:inherit;overflow-wrap:normal}.table-wrap{width:100%;overflow:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0 20px}table{width:100%;border-collapse:collapse;min-width:470px;text-align:left;font-size:.89rem}th,td{vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--border)}th{background:var(--surface2);color:var(--accent);font-weight:700}td:first-child{min-width:155px}tr:last-child td{border-bottom:0}
+.lab{padding:28px;border:1px solid var(--border);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);margin:22px 0 10px}.lab p{color:var(--muted)}.lab h3{margin:22px 0 10px;font-size:1.1rem}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.tab[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}.config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}.field{display:flex;flex-direction:column;gap:5px;font-size:.86rem;color:var(--muted)}.field input,.field select{width:100%;min-width:0;padding:9px 10px;border-radius:8px;border:1px solid var(--border);color:var(--ink);background:var(--bg)}.toggles{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0}.toggles label,.checkline{display:flex;align-items:center;gap:9px;font-size:.88rem}.toggles input,.checkline input{accent-color:var(--accent);width:17px;height:17px;flex-shrink:0}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.checkline{padding:10px 0;border-bottom:1px solid var(--border);color:var(--ink);cursor:pointer}.checkline code{padding:2px 4px}.checkline input:checked+span{text-decoration:line-through;color:var(--muted)}.progress-row{display:flex;align-items:center;gap:14px;margin:12px 0}.progress-row progress{flex:1;min-width:0;height:12px;accent-color:var(--accent)}.progress-row output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:750}.feedback{color:var(--accent);font-size:.86rem;min-height:1.2em}.search-info{font-size:.85rem;color:var(--muted);margin:12px 0}.search-info[hidden]{display:none}.empty{padding:24px;border:1px dashed var(--border);color:var(--muted);border-radius:10px}.empty[hidden]{display:none}footer{padding:30px 0;color:var(--muted);font-size:.85rem}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);padding:20px 16px 50px;gap:16px}.sidebar{position:static;max-height:none;display:flex;gap:4px;overflow:auto;white-space:nowrap;padding:6px 0}.sidebar h2{display:none}.sidebar a{border-left:0;border-bottom:2px solid var(--border);padding:8px 10px;flex-shrink:0}.sidebar a.active{border-bottom-color:var(--accent)}.top{gap:9px;padding:12px 16px}.top-links{gap:8px}.top-links a{display:none}.hero-body{padding:22px}.top-search{margin-left:auto;max-width:none}.fact{padding:11px}.fact strong{font-size:1.05rem}}
+@media(max-width:520px){.top{flex-wrap:wrap}.top-search{order:3;flex-basis:100%}.wordmark{font-size:.91rem}.facts{grid-template-columns:1fr;gap:8px}.fact{display:flex;align-items:center;gap:10px}.fact span{margin:0}.fact strong{min-width:92px}.hero-body{padding:18px}.lab{padding:18px}.config-grid,.checklist{grid-template-columns:1fr}.table-wrap{margin-right:0}.codebox pre{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<header class="top"><a class="wordmark" href="#top">ISAXN<em>/BAILYES</em></a><div class="top-search"><input id="search" type="search" placeholder="Cari fitur, API, panduan..." aria-label="Cari dokumentasi"></div><div class="top-links"><a href="https://github.com/isaxn/baileys" target="_blank" rel="noopener">GitHub ↗</a><a href="https://whatsapp.com/channel/0029Vb8Fj4S1iUxiJPyKFh1U" target="_blank" rel="noopener">Saluran ↗</a><button class="theme" id="theme" type="button" aria-label="Ganti tema">Tema terang</button></div></header>
+<div class="shell"><nav class="sidebar" aria-label="Navigasi dokumentasi"><h2>Dokumentasi</h2><a href="#lab">Developer Lab</a><a href="#overview">Overview</a><a href="#perubahan-versi-723">Perubahan versi 7.2.3</a><a href="#instalasi">Instalasi</a><a href="#quick-start">Quick start</a><a href="#memorysync">MemorySync</a><a href="#dual-proto--proto-inspector">Dual Proto &amp; Proto Inspector</a><a href="#smart-message">Smart Message</a><a href="#serializer--antrean">Serializer &amp; antrean</a><a href="#plugin-engine">Plugin Engine</a><a href="#diagnostik--pengujian">Diagnostik &amp; pengujian</a><a href="#keamanan-dan-batasan">Keamanan dan batasan</a><a href="#kontak--kontribusi">Kontak &amp; kontribusi</a><a href="#credits--license">Credits &amp; license</a></nav><main id="top">
+<div class="hero"><img src="assets/isaxn-banner.png" alt="ISAXN/BAILYES 7.2.3 Developer Preview" width="2172" height="724"><div class="hero-body"><div class="eyebrow">Developer documentation · Branch dev</div><h1>Bangun dengan API yang lebih praktis.</h1><p>Fork independen Baileys yang menyediakan MemorySync, akses multi-proto, serializer, antrean, message builder, dan plugin engine untuk developer Node.js.</p><div class="actions"><a class="primary" href="#lab">Mulai konfigurasi</a><a class="secondary" href="https://github.com/isaxn/baileys/tree/dev">Source code</a><a class="secondary" href="https://whatsapp.com/channel/0029Vb8Fj4S1iUxiJPyKFh1U">Ikuti saluran WhatsApp</a></div></div></div>
+<div class="facts"><div class="fact"><strong>7.2.3</strong><span>Developer preview</span></div><div class="fact"><strong>9/9</strong><span>Unit test offline lulus</span></div><div class="fact"><strong>Connected</strong><span>Pairing Pterodactyl teruji</span></div></div>
+<aside class="note"><strong>Preview:</strong> instalasi dan pairing berhasil pada pengujian maintainer. Seluruh pesan interaktif, login QR, codec asli dan kompatibilitas produksi masih perlu diverifikasi. Halaman HTML ini tidak terkoneksi ke akun WhatsApp.</aside>
+<p id="searchinfo" class="search-info" role="status" hidden></p><div id="empty" class="empty" hidden>Tidak ada bagian yang cocok. Gunakan istilah lain atau kosongkan pencarian.</div>
+<section class="lab doc-section" id="lab">
+<h2>Developer Lab</h2><p>Siapkan command instalasi, konfigurasi cache, serta checklist uji coba. Tidak ada kode bot yang dijalankan oleh halaman ini.</p>
+<h3>Instalasi</h3><div class="tabs" role="group" aria-label="Metode instalasi"><button class="tab install-tab" type="button" data-install="github" aria-pressed="true">GitHub dev</button><button class="tab install-tab" type="button" data-install="npm" aria-pressed="false">npm latest</button><button class="tab install-tab" type="button" data-install="local" aria-pressed="false">Lokal</button></div>
+<div class="codebox"><div class="codehead"><span>Terminal</span><button class="copy" type="button">Salin</button></div><pre><code id="install-code">npm install github:isaxn/baileys#dev</code></pre></div><p id="install-note">Branch dev adalah versi pengujian. Jika npm menolak Git, gunakan allow-git=root pada .npmrc jika diizinkan hosting.</p>
+<h3>MemorySync configurator</h3><div class="config-grid">
+<label class="field">History mode<select id="history"><option value="recent">recent — metadata dan pesan</option><option value="metadata">metadata — metadata saja</option><option value="off">off — histori nonaktif</option></select></label>
+<label class="field">Maksimum pesan global<input id="max" type="number" min="0" max="10000" step="50" value="1500"></label>
+<label class="field">Pesan per chat<input id="perchat" type="number" min="0" max="1000" step="5" value="50"></label>
+<label class="field">TTL (menit, 0 = tanpa expiry)<input id="ttl" type="number" min="0" max="1440" value="30"></label>
+<label class="field">Limit estimasi ukuran pesan (MiB)<input id="bytes" type="number" min="1" max="128" value="12"></label>
+<label class="field">Autosave (detik)<input id="save" type="number" min="0" max="3600" value="30"></label>
+</div><div class="toggles"><label><input id="enabled" type="checkbox" checked>Aktifkan store</label><label><input id="disk" type="checkbox" checked>Snapshot metadata ke disk</label><label><input id="persist" type="checkbox">Persist isi pesan (opsional)</label></div>
+<div class="codebox"><div class="codehead"><span>Salin ke objek opsi createClient</span><button class="copy" type="button">Salin</button></div><pre><code id="memory-code"></code></pre></div><p>Limit byte adalah estimasi JSON, bukan batas RAM keseluruhan. Isi pesan tidak dipersist secara default.</p>
+<h3>Checklist testing manual</h3><div class="progress-row"><progress id="progress" max="12" value="0"></progress><output id="counter">0 / 12</output><button id="reset" type="button" class="quiet">Reset</button></div><div id="checklist" class="checklist"></div><p>Centang setelah command benar-benar berhasil di WhatsApp. Status checklist disimpan lokal di peramban jika tersedia.</p><div id="feedback" class="feedback" role="status"></div>
+</section>
+<section class="doc-section" id="overview"><h2>Overview</h2>
+<p><strong>Isaxn/bailyes</strong> adalah fork independen berbasis Baileys 7.2.2 yang dikembangkan untuk menyederhanakan pengembangan aplikasi dan bot WhatsApp di Node.js. Proyek ini mempertahankan pendekatan API Baileys sekaligus menyediakan antarmuka tambahan untuk pengelolaan cache, pesan interaktif, autentikasi, inspeksi protobuf, pemrosesan pesan, dan sistem plugin.</p>
+<p>Fokus pengembangan adalah <strong>kemudahan integrasi, konfigurasi yang fleksibel, serta transparansi bagi developer</strong>. Pengguna dapat memilih menggunakan socket Baileys standar atau memakai helper yang disediakan oleh framework Isaxn.</p>
+<aside class="note"><strong>Status:</strong> versi Isaxn 7.2.3 merupakan developer preview pada branch <code>dev</code>, bukan rilis resmi upstream Baileys. Pengujian instalasi dan login pairing di Pterodactyl berhasil; dukungan setiap jenis pesan interaktif, QR, codec tambahan, dan kompatibilitas produksi masih perlu diverifikasi. Tag npm <code>latest</code> tidak berubah sampai maintainer memublikasikan dan mempromosikan versi baru.</aside>
+</section>
+<section class="doc-section" id="perubahan-versi-723"><h2>Perubahan versi 7.2.3</h2>
+<div class="table-wrap"><table><thead><tr><th>Modul</th><th>Perubahan dan manfaat</th></tr></thead><tbody><tr><td><strong>MemorySync</strong></td><td>Cache kontak, chat, grup, pesan, dan pemetaan LID/PN; batas jumlah pesan dan ukuran estimasi JSON, TTL, filter histori, snapshot JSON opsional, konfigurasi runtime.</td></tr><tr><td><strong>Proto Inspector</strong></td><td>Menelusuri, mencari, memeriksa, dan membandingkan tipe protobuf native dengan WAProto tambahan tanpa membuka file generated yang besar.</td></tr><tr><td><strong>Dual Proto</strong></td><td>Codec native tetap diprioritaskan; provider WAProto tambahan tersedia secara eksplisit melalui <code>getProto</code> dan <code>waProto</code>.</td></tr><tr><td><strong>Smart Message</strong></td><td>Shortcut button, list, carousel, AIRich, poll, live photo, live thumbnail; builder dan <code>bx</code> dari framework lama tetap tersedia.</td></tr><tr><td><strong>Built-in Serializer</strong></td><td>Context pesan yang memuat sender, isi pesan, mentions, quoted message, serta helper untuk membalas, bereaksi, dan mengunduh media dengan batas ukuran.</td></tr><tr><td><strong>Smart Queue</strong></td><td>FIFO per chat dan deduplikasi berbatas pada callback <code>onSerializedMessage</code>; batas antrean dapat ditentukan.</td></tr><tr><td><strong>Plugin Engine</strong></td><td>Loader plugin CommonJS lokal, prefix, pembatasan owner/grup/chat pribadi, hot reload opsional, serta deteksi command duplikat.</td></tr><tr><td><strong>Connection Manager</strong></td><td>Login pairing atau QR, penyimpanan kredensial dan reconnect dengan exponential backoff; tidak membutuhkan <code>qrcode-terminal</code>.</td></tr><tr><td><strong>Diagnostics</strong></td><td>Statistik penggunaan RAM proses, state cache, antrean, deduplikasi, serta percobaan reconnect.</td></tr><tr><td><strong>Developer tooling</strong></td><td>Base pengujian terpisah, smoke test, 9 unit test offline berbasis fixture/mock, dokumen API dan contoh konfigurasi.</td></tr></tbody></table></div>
+</section>
+<section class="doc-section" id="instalasi"><h2>Instalasi</h2>
+<h3>Persyaratan</h3>
+<ul>
+<li>Node.js <strong>22.12.0 atau lebih baru</strong>.</li>
+<li>npm dan koneksi jaringan yang diizinkan ke GitHub serta registry npm.</li>
+<li>Nomor WhatsApp yang dimiliki atau diotorisasi pengguna untuk ditautkan; pilih pairing code atau QR.</li>
+<li>Beberapa operasi media memerlukan FFmpeg dan dependency opsional seperti <code>sharp</code>.</li>
+</ul>
+<h3>Developer preview (GitHub)</h3>
+<div class="codebox"><div class="codehead"><span>bash</span><button class="copy" type="button">Salin</button></div><pre><code>npm install github:isaxn/baileys#dev</code></pre></div>
+<p>Jika npm menolak dependency Git dengan <code>EALLOWGIT</code>, dan konfigurasi hosting mengizinkannya, tambahkan file <code>.npmrc</code> di root aplikasi:</p>
+<div class="codebox"><div class="codehead"><span>ini</span><button class="copy" type="button">Salin</button></div><pre><code>allow-git=root</code></pre></div>
+<h3>npm registry</h3>
+<div class="codebox"><div class="codehead"><span>bash</span><button class="copy" type="button">Salin</button></div><pre><code>npm install @isaxn/bailyes</code></pre></div>
+<aside class="note">Perintah ini mengambil tag <code>latest</code> dari npm, yang mungkin masih menunjuk ke versi lama. Untuk menguji 7.2.3 sebelum dipublikasikan, gunakan branch GitHub <code>dev</code>. Setelah rilis, gunakan versi atau tag yang dipublikasikan maintainer.</aside>
+<h3>Instalasi lokal</h3>
+<div class="codebox"><div class="codehead"><span>bash</span><button class="copy" type="button">Salin</button></div><pre><code>npm install ./bailyes --install-links</code></pre></div>
+<p>Folder <code>bailyes</code> adalah root library yang memiliki <code>package.json</code> dengan nama <code>@isaxn/bailyes</code>.</p>
+</section>
+<section class="doc-section" id="quick-start"><h2>Quick start</h2>
+<h3>CommonJS — pairing code</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>const { createClient } = require(&#x27;@isaxn/bailyes&#x27;)
+
+async function main() {
+    const client = await createClient({
+        auth: &#x27;./session&#x27;,
+        pairingCode: true,
+        phoneNumber: process.env.WA_PHONE,
+        onOpen: conn =&gt; console.log(&#x27;WhatsApp connected&#x27;, conn.user?.id),
+        onClose: info =&gt; console.log(&#x27;Disconnected&#x27;, info.reason),
+        onError: error =&gt; console.error(error.message),
+        onSerializedMessage: async (m, conn) =&gt; {
+            if (!m.fromMe &amp;&amp; m.text === &#x27;.ping&#x27;) {
+                await m.reply(&#x27;Pong!&#x27;)
+            }
+        }
+    })
+
+    process.once(&#x27;SIGINT&#x27;, () =&gt; client.stop())
+    process.once(&#x27;SIGTERM&#x27;, () =&gt; client.stop())
+}
+
+main().catch(console.error)</code></pre></div>
+<p>Isi <code>WA_PHONE</code> dengan nomor milikmu dalam format internasional (misalnya <code>628XXXXXXXXXX</code>). Jangan menyimpan nomor atau kredensial pribadi di repository publik. Pada Node.js, environment variable dapat disetel melalui panel hosting atau sistem operasi.</p>
+<h3>QR code</h3>
+<p>Ubah opsi login menjadi:</p>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>const { createClient } = require(&#x27;@isaxn/bailyes&#x27;)
+
+createClient({
+    auth: &#x27;./session&#x27;,
+    pairingCode: false,
+    onOpen: conn =&gt; console.log(&#x27;Connected&#x27;)
+}).catch(console.error)</code></pre></div>
+<p>Untuk menerima data QR mentah, gunakan callback <code>onQR(qr)</code>. Jika tidak diberikan, QR ditampilkan melalui dependency internal <code>qrcode</code>.</p>
+<h3>ESM</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>import { createClient, proto, waProto, Proto } from &#x27;@isaxn/bailyes&#x27;
+
+const client = await createClient({
+    auth: &#x27;./session&#x27;,
+    pairingCode: true,
+    phoneNumber: process.env.WA_PHONE
+})
+
+console.log(Proto.search(&#x27;Interactive&#x27;, { limit: 10 }))</code></pre></div>
+<p><code>createClient()</code> mengembalikan controller, bukan jaminan bahwa WhatsApp telah terhubung. Tunggu callback <code>onOpen</code> sebelum mengirim pesan. Jika memakai socket standar, default export <code>makeWASocket</code> tetap tersedia.</p>
+</section>
+<section class="doc-section" id="memorysync"><h2>MemorySync</h2>
+<p>MemorySync menyimpan data secara lokal dan mendengarkan event histori serta perubahan kontak, chat, grup, dan pesan. Fitur ini <strong>bukan sinkronisasi cloud</strong> dan tidak menggantikan penyimpanan session WhatsApp.</p>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>const client = await createClient({
+    auth: &#x27;./session&#x27;,
+    pairingCode: true,
+    phoneNumber: process.env.WA_PHONE,
+    memory: {
+        enabled: true,
+        history: &#x27;recent&#x27;,
+        contacts: true,
+        chats: true,
+        groups: true,
+        messages: true,
+        lidMappings: true,
+        maxMessages: 1500,
+        maxMessagesPerChat: 50,
+        maxMessageBytes: 256 * 1024,
+        maxBytes: 12 * 1024 * 1024,
+        ttlMs: 30 * 60 * 1000,
+        file: &#x27;./data/memory.json&#x27;,
+        persistMessages: false,
+        autosaveInterval: 30000
+    },
+    socketOptions: {
+        syncFullHistory: false
+    }
+})</code></pre></div>
+<h3>Opsi konfigurasi</h3>
+<div class="table-wrap"><table><thead><tr><th>Opsi</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>memory: false</code></td><td>Menonaktifkan store tambahan.</td></tr><tr><td><code>history</code></td><td><code>off</code>, <code>metadata</code>, atau <code>recent</code>; mengatur ingestion event histori ke cache lokal, bukan meminta seluruh histori dari server.</td></tr><tr><td><code>maxMessages</code>, <code>maxMessagesPerChat</code></td><td>Batas pesan global dan per chat.</td></tr><tr><td><code>maxMessageBytes</code>, <code>maxBytes</code></td><td>Batas estimasi ukuran JSON satu pesan dan total pesan; bukan batas RAM proses yang mutlak.</td></tr><tr><td><code>maxContacts</code>, <code>maxChats</code>, <code>maxGroups</code>, <code>maxLidMappings</code></td><td>Batas jumlah metadata per kategori.</td></tr><tr><td><code>ttlMs</code></td><td>Masa retensi pesan dalam milidetik; 0 menonaktifkan expiry.</td></tr><tr><td><code>cleanupInterval</code></td><td>Interval pembersihan cache.</td></tr><tr><td><code>file</code></td><td>Lokasi snapshot JSON; <code>null</code> untuk cache RAM saja.</td></tr><tr><td><code>persistMessages</code></td><td>Jika <code>true</code>, ikut menyimpan isi pesan ke disk. Default <code>false</code>.</td></tr><tr><td><code>autosaveInterval</code></td><td>Interval penyimpanan snapshot.</td></tr></tbody></table></div>
+<p>Konfigurasi dapat diperbarui selama proses berjalan:</p>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>client.memory?.configure({
+    maxMessages: 500,
+    ttlMs: 10 * 60 * 1000
+})
+
+console.log(client.memory?.stats())
+console.log(client.memory?.loadMessage(jid, messageId))</code></pre></div>
+<p><code>configure()</code> tidak menulis perubahan ke file konfigurasi bot. Gunakan jalur snapshot terpisah untuk setiap akun/proses, dan jangan mengunggah snapshot ke GitHub. Snapshot bukan file terenkripsi; walau isi pesan tidak disimpan, metadata dapat berisi informasi pribadi.</p>
+</section>
+<section class="doc-section" id="dual-proto--proto-inspector"><h2>Dual Proto &amp; Proto Inspector</h2>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>const {
+    proto,
+    nativeProto,
+    waProto,
+    getProto,
+    Proto
+} = require(&#x27;@isaxn/bailyes&#x27;)
+
+console.log(Proto.search(&#x27;Interactive&#x27;, { limit: 25 }))
+console.log(Proto.inspect(&#x27;Message.InteractiveMessage&#x27;))
+console.log(Proto.compare(&#x27;Message&#x27;))
+console.log(Proto.has(&#x27;Message&#x27;, &#x27;native&#x27;))
+
+const Message = getProto(&#x27;Message&#x27;, &#x27;wa&#x27;)
+const encoded = Message.encode(
+    Message.fromObject({ conversation: &#x27;Hello Isaxn&#x27; })
+).finish()
+
+console.log(Message.decode(encoded).conversation)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>API</th><th>Peran</th></tr></thead><tbody><tr><td><code>nativeProto</code></td><td>Provider native protococktail milik core.</td></tr><tr><td><code>waProto</code></td><td>Provider supplemental WAProto.</td></tr><tr><td><code>proto</code></td><td>Provider gabungan namespace dengan prioritas native untuk tipe top-level.</td></tr><tr><td><code>getProto(path, source)</code></td><td>Mendapatkan tipe berdasarkan jalur; source: <code>auto</code>, <code>native</code>, atau <code>wa</code>.</td></tr><tr><td><code>Proto.search(query, options)</code></td><td>Menelusuri tipe berdasarkan nama/jalur.</td></tr><tr><td><code>Proto.inspect(path, source)</code></td><td>Provider, field prototype, metode, dan nilai enum jika tersedia.</td></tr><tr><td><code>Proto.compare(path)</code></td><td>Membandingkan tipe/field antar-provider.</td></tr><tr><td><code>Proto.list(options)</code></td><td>Daftar tipe yang terindeks.</td></tr><tr><td><code>Proto.has(path, source)</code></td><td>Pemeriksaan keberadaan tipe.</td></tr></tbody></table></div>
+<aside class="note">Inspector membaca properti runtime yang tersedia, bukan seluruh schema protobuf. Field baru pada schema supplemental tidak otomatis disisipkan ke encoder native; dukungan tipe tidak berarti server WhatsApp pasti menerima pesan tersebut.</aside>
+</section>
+<section class="doc-section" id="smart-message"><h2>Smart Message</h2>
+<p>Helper ini dipasang pada socket yang berasal dari <code>createClient()</code> atau <code>createBot()</code>. Untuk socket standar, gunakan <code>attachMessageHelpers(conn)</code>.</p>
+<h3>Button</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>await conn.sendButton(jid, {
+    title: &#x27;ISAXN&#x27;,
+    text: &#x27;Silakan pilih menu.&#x27;,
+    footer: &#x27;Developer Toolkit&#x27;,
+    buttons: [
+        { text: &#x27;Ping&#x27;, id: &#x27;.ping&#x27; },
+        { text: &#x27;Menu&#x27;, id: &#x27;.menu&#x27; }
+    ]
+})</code></pre></div>
+<h3>List</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>await conn.sendList(jid, {
+    title: &#x27;Developer&#x27;,
+    body: &#x27;Pilih fitur&#x27;,
+    sections: [{
+        title: &#x27;Tools&#x27;,
+        rows: [
+            { title: &#x27;Ping&#x27;, id: &#x27;.ping&#x27; },
+            { title: &#x27;Memory&#x27;, id: &#x27;.memory&#x27; }
+        ]
+    }]
+})</code></pre></div>
+<h3>Carousel</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>await conn.sendCarousel(jid, {
+    body: &#x27;Pilih kartu&#x27;,
+    cards: [
+        { title: &#x27;Dokumentasi&#x27;, body: &#x27;API Isaxn&#x27;, buttons: [{ type: &#x27;url&#x27;, text: &#x27;GitHub&#x27;, value: &#x27;https://github.com/isaxn/baileys&#x27; }] },
+        { title: &#x27;Status&#x27;, body: &#x27;Uji koneksi&#x27;, buttons: [{ type: &#x27;reply&#x27;, text: &#x27;Ping&#x27;, id: &#x27;.ping&#x27; }] }
+    ]
+})</code></pre></div>
+<h3>AIRich</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>await conn.sendAIRich(jid, {
+    title: &#x27;ISAXN Developer&#x27;,
+    text: &#x27;Contoh rich response.&#x27;,
+    code: { language: &#x27;javascript&#x27;, content: &#x27;console.log(&quot;Hello&quot;)&#x27; }
+})</code></pre></div>
+<p>Untuk format teks biasa, gunakan <code>plain: true</code>.</p>
+<h3>Poll</h3>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>await conn.sendPoll(jid, {
+    name: &#x27;Fitur berikutnya?&#x27;,
+    values: [&#x27;Media&#x27;, &#x27;Store&#x27;, &#x27;Plugin&#x27;],
+    selectableCount: 1
+})</code></pre></div>
+<p>Shortcut lain: <code>conn.bx</code>, <code>conn.sendLivePhoto()</code>, <code>conn.sendLiveThumbnail()</code>, <code>conn.sendLinkPreview()</code>. Builder <code>Button</code>, <code>ButtonV2</code>, <code>Carousel</code>, <code>AIRich</code>, dan <code>Toolkit</code> tetap dapat diimpor. Tampilan pesan interaktif bergantung pada dukungan server dan versi aplikasi WhatsApp penerima.</p>
+</section>
+<section class="doc-section" id="serializer--antrean"><h2>Serializer &amp; antrean</h2>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>const client = await createClient({
+    auth: &#x27;./session&#x27;,
+    pairingCode: true,
+    phoneNumber: process.env.WA_PHONE,
+    queue: {
+        maxPending: 100,
+        maxSeen: 5000,
+        dedupeTtlMs: 5 * 60 * 1000
+    },
+    onSerializedMessage: async (m, conn) =&gt; {
+        if (m.fromMe) return
+        if (m.text === &#x27;.ping&#x27;) await m.reply(&#x27;Pong!&#x27;)
+        if (m.text === &#x27;.react&#x27;) await m.react(&#x27;✅&#x27;)
+    }
+})</code></pre></div>
+<p>Properti utama: <code>m.chat</code>, <code>m.sender</code>, <code>m.senderPn</code>, <code>m.text</code>, <code>m.quoted</code>, <code>m.mentions</code>, <code>m.isGroup</code>, <code>m.fromMe</code>, <code>m.mtype</code>, <code>m.key</code>, dan <code>m.raw</code>.</p>
+<p>Metode: <code>m.reply()</code>, <code>m.react()</code>, <code>m.download({ maxBytes })</code>, <code>m.getGroup()</code>, <code>m.getAdminInfo()</code>.</p>
+<ul>
+<li>Gunakan <code>onSerializedMessage</code> untuk antrean FIFO per chat dan deduplikasi berbatas.</li>
+<li>Callback <code>onMessage</code> tetap menerima event raw dan tidak melewati queue tersebut.</li>
+<li>Pada saat antrean penuh, event baru dapat dilewati. Ini bukan jaminan pengiriman atau pemrosesan tanpa kehilangan.</li>
+<li><code>getAdminInfo()</code> mengambil metadata grup terbaru; tetap lakukan pemeriksaan otorisasi di tingkat aplikasi.</li>
+</ul>
+</section>
+<section class="doc-section" id="plugin-engine"><h2>Plugin Engine</h2>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>const { createBot } = require(&#x27;@isaxn/bailyes&#x27;)
+
+const bot = createBot({
+    auth: &#x27;./session&#x27;,
+    pairingCode: true,
+    phoneNumber: process.env.WA_PHONE,
+    prefix: &#x27;.&#x27;,
+    plugins: &#x27;./plugins&#x27;,
+    hotReload: true,
+    owners: [process.env.WA_OWNER].filter(Boolean)
+})
+
+bot.on(&#x27;open&#x27;, () =&gt; console.log(&#x27;Bot ready&#x27;))
+bot.start().catch(console.error)
+process.once(&#x27;SIGINT&#x27;, () =&gt; bot.stop())</code></pre></div>
+<p>Contoh <code>plugins/ping.js</code>:</p>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>module.exports = {
+    command: [&#x27;ping&#x27;],
+    async handler(m, { conn, args, text, isOwner }) {
+        await m.reply(&#x27;Pong!&#x27;)
+    }
+}</code></pre></div>
+<p>Opsional: <code>owner: true</code>, <code>group: true</code>, <code>private: true</code>. Hot reload default nonaktif; hanya muat kode lokal yang dipercaya. Plugin bekerja dengan hak akses proses Node.js. Jika reload gagal, tabel command sebelumnya tetap digunakan; efek samping kode plugin tidak dapat otomatis dibatalkan.</p>
+</section>
+<section class="doc-section" id="diagnostik--pengujian"><h2>Diagnostik &amp; pengujian</h2>
+<div class="codebox"><div class="codehead"><span>js</span><button class="copy" type="button">Salin</button></div><pre><code>console.log(client.diagnostics())</code></pre></div>
+<p>Statistik mencakup status koneksi, upaya reconnect, RAM RSS/heap, cache MemorySync, serta queue. Pada root library:</p>
+<div class="codebox"><div class="codehead"><span>bash</span><button class="copy" type="button">Salin</button></div><pre><code>npm run test:offline
+npm install
+npm test</code></pre></div>
+<p>Pada base uji coba terpisah, gunakan <code>npm test</code> untuk smoke test, lalu <code>npm start</code> dan jalankan command melalui self-chat.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>.ping</code>, <code>.test</code></td><td>Tes respons dan export.</td></tr><tr><td><code>.memory</code>, <code>.diag</code></td><td>Cache dan diagnostik.</td></tr><tr><td><code>.memlimit 500</code>, <code>.memclear</code></td><td>Ubah batas cache runtime atau bersihkan cache.</td></tr><tr><td><code>.proto</code>, <code>.search Interactive</code>, <code>.inspect Message.InteractiveMessage</code>, <code>.compare Message</code></td><td>Pengujian proto.</td></tr><tr><td><code>.button</code>, <code>.list</code>, <code>.poll</code>, <code>.rich</code></td><td>Pengujian tampilan pesan.</td></tr><tr><td><code>=&gt;</code> dan <code>&gt;</code></td><td>Exec dan eval khusus base uji; default nonaktif, hanya self-chat.</td></tr></tbody></table></div>
+<h3>Status validasi</h3>
+<div class="table-wrap"><table><thead><tr><th>Pengujian</th><th>Status</th></tr></thead><tbody><tr><td>9 unit test offline menggunakan fixture/mock</td><td>Lulus</td></tr><tr><td>Sintaks JavaScript dan npm pack dry-run</td><td>Lulus</td></tr><tr><td>Instalasi dari GitHub di Pterodactyl</td><td>Berhasil pada pengujian maintainer</td></tr><tr><td>Pairing dan koneksi setelah reconnect</td><td>Berhasil pada pengujian maintainer</td></tr><tr><td>QR login, seluruh pesan interaktif, smoke test proto asli</td><td>Belum dikonfirmasi secara lengkap</td></tr><tr><td>Build ulang Rust/WASM dan typecheck penuh</td><td>Belum dilakukan</td></tr></tbody></table></div>
+</section>
+<section class="doc-section" id="keamanan-dan-batasan"><h2>Keamanan dan batasan</h2>
+<ul>
+<li>Gunakan hanya akun dan percakapan yang memang berhak kamu kelola. Hormati privasi pengguna serta ketentuan WhatsApp.</li>
+<li>Jangan mengunggah <code>session/</code>, <code>auth/</code>, <code>data/</code>, <code>.env</code>, token, kode pairing, atau konfigurasi berisi informasi pribadi.</li>
+<li>Exec/eval pada base uji menjalankan kode dengan izin penuh Node.js; jangan aktifkan di bot publik.</li>
+<li>Core native tidak diganti dengan schema supplemental secara otomatis. Kompatibilitas server dapat berubah.</li>
+<li>Paket ini bukan API resmi WhatsApp atau produk Meta. Tidak ada jaminan bahwa penggunaan library tidak menimbulkan pembatasan akun.</li>
+<li>Gunakan <code>dev</code> untuk pengujian. Publikasi tag npm <code>latest</code> sebaiknya dilakukan setelah pengujian yang relevan selesai.</li>
+</ul>
+</section>
+<section class="doc-section" id="kontak--kontribusi"><h2>Kontak &amp; kontribusi</h2>
+<div class="table-wrap"><table><thead><tr><th>Kanal</th><th>Tautan</th></tr></thead><tbody><tr><td>Pengembang / profil</td><td><a href="https://github.com/isaxn">isaxn di GitHub</a></td></tr><tr><td>Repository</td><td><a href="https://github.com/isaxn/baileys">isaxn/baileys</a></td></tr><tr><td>Laporan bug</td><td><a href="https://github.com/isaxn/baileys/issues">GitHub Issues</a></td></tr><tr><td>Versi terpublikasi</td><td><a href="https://www.npmjs.com/package/@isaxn/bailyes">npm: @isaxn/bailyes</a></td></tr><tr><td>Pembaruan dan pengumuman</td><td><a href="https://whatsapp.com/channel/0029Vb7M8VA05MUkehrqcl3J">Saluran WhatsApp</a></td></tr></tbody></table></div>
+<p>Ikuti Saluran WhatsApp untuk memperoleh pengumuman rilis, catatan perubahan, dan informasi pengembangan. Untuk laporan bug, sertakan versi library, versi Node.js/npm, langkah reproduksi, serta log yang telah disamarkan. Jangan sertakan session, token, nomor pribadi, atau kode pairing.</p>
+<p>Kontribusi dilakukan melalui pull request. Uji perubahan sebelum mengirimkannya dan pertahankan kompatibilitas API yang relevan.</p>
+</section>
+<section class="doc-section" id="credits--license"><h2>Credits &amp; license</h2>
+<p>Isaxn/bailyes merupakan fork independen. Terima kasih kepada kontributor <strong><a href="https://github.com/WhiskeySockets/Baileys">WhiskeySockets/Baileys</a></strong>, <strong><a href="https://github.com/wppconnect-team/wa-proto">WPPConnect WAProto</a></strong>, protococktail, baileys-core, dan libsignal. Atribusi serta lisensi komponen pihak ketiga dipertahankan.</p>
+<p>Kode utama mengikuti lisensi <a href="https://github.com/isaxn/baileys/blob/dev/LICENSE">MIT</a>. Komponen WAProto yang disertakan memiliki lisensi Apache-2.0 (<a href="https://github.com/isaxn/baileys/blob/dev/WAProto/vendor/LICENSE">WAProto vendor license</a>); komponen upstream lain mengikuti lisensi masing-masing.</p>
+</section>
+<footer>ISAXN/BAILYES · MIT dan lisensi komponen upstream. Proyek independen, tidak berafiliasi dengan Meta atau WhatsApp. <a href="https://github.com/isaxn">GitHub isaxn</a> · <a href="https://www.npmjs.com/package/@isaxn/bailyes">npm registry</a></footer></main></div>
+<script>
+(()=>{"use strict";const $=id=>document.getElementById(id);let theme="dark";try{theme=localStorage.getItem("isaxn-theme")||"dark"}catch{}function setTheme(t){document.documentElement.dataset.theme=t==="light"?"light":"dark";$("theme").textContent=t==="light"?"Tema gelap":"Tema terang";try{localStorage.setItem("isaxn-theme",t)}catch{}}setTheme(theme);$("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+async function copyText(text){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}}catch{}const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();let result=false;try{result=document.execCommand("copy")}catch{}area.remove();return result}
+document.querySelectorAll("button.copy").forEach(b=>b.addEventListener("click",async()=>{const block=b.closest(".codebox").querySelector("code");const old=b.textContent;const ok=await copyText(block.textContent);b.textContent=ok?"Tersalin":"Pilih teks";setTimeout(()=>b.textContent=old,1700);if(!ok){const r=document.createRange();r.selectNodeContents(block);getSelection().removeAllRanges();getSelection().addRange(r)}}));
+const installs={github:["npm install github:isaxn/baileys#dev","Branch dev adalah versi pengujian. Jika npm menolak Git, gunakan allow-git=root pada .npmrc jika diizinkan hosting."],npm:["npm install @isaxn/bailyes","Tag latest pada npm mungkin masih merupakan versi lama sampai maintainer mempromosikan rilis baru."],local:["npm install ./bailyes --install-links","Folder bailyes harus berisi package.json library."]};document.querySelectorAll(".install-tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".install-tab").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const [code,note]=installs[b.dataset.install];$("install-code").textContent=code;$("install-note").textContent=note;});
+const bounded=(id,min,max,fallback)=>{const v=Number($(id).value);return $(id).value!==""&&Number.isFinite(v)?Math.min(max,Math.max(min,Math.trunc(v))):fallback};
+function renderMemory(){const enable=$("enabled").checked,disk=$("disk").checked;for(const id of ["history","max","perchat","ttl","bytes","save","disk"])$(id).disabled=!enable;$("persist").disabled=!enable||!disk;const config={enabled:true,history:$("history").value,maxMessages:bounded("max",0,10000,1500),maxMessagesPerChat:bounded("perchat",0,1000,50),ttlMs:bounded("ttl",0,1440,30)*60000,maxBytes:bounded("bytes",1,128,12)*1048576,file:disk?"./data/memory.json":null,persistMessages:disk&&$("persist").checked,autosaveInterval:bounded("save",0,3600,30)*1000};$("memory-code").textContent=enable?"memory: "+JSON.stringify(config,null,4)+",":"memory: false,"}
+for(const id of ["enabled","history","max","perchat","ttl","bytes","save","disk","persist"]){$(id).addEventListener("input",renderMemory);$(id).addEventListener("change",renderMemory)}renderMemory();
+const tests=[".ping",".test",".memory",".diag",".proto",".search Interactive",".inspect Message.InteractiveMessage",".compare Message",".button",".list",".poll",".rich"];let checked=[];try{const a=JSON.parse(localStorage.getItem("isaxn-test-checklist")||"[]");if(Array.isArray(a))checked=a.filter(x=>tests.includes(x))}catch{}
+function updateCheck(){const n=checked.length;$("progress").value=n;$("counter").textContent=n+" / "+tests.length;try{localStorage.setItem("isaxn-test-checklist",JSON.stringify(checked))}catch{}}
+for(const command of tests){const label=document.createElement("label");label.className="checkline";const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=checked.includes(command);const span=document.createElement("span");const code=document.createElement("code");code.textContent=command;span.append(code);label.append(checkbox,span);$("checklist").append(label);checkbox.onchange=()=>{checked=checkbox.checked?[...new Set([...checked,command])]:checked.filter(x=>x!==command);updateCheck()}}updateCheck();$("reset").onclick=()=>{checked=[];document.querySelectorAll("#checklist input").forEach(x=>x.checked=false);updateCheck();$("feedback").textContent="Checklist direset."};
+const sections=[...document.querySelectorAll(".doc-section")],links=[...document.querySelectorAll(".sidebar a")];function search(){const q=$("search").value.trim().toLowerCase();let n=0;for(const s of sections){s.hidden=!!q&&!s.textContent.toLowerCase().includes(q);if(!s.hidden)n++}$("empty").hidden=n>0;$("searchinfo").hidden=!q;$("searchinfo").textContent=n+" bagian ditemukan";for(const a of links){const target=document.getElementById(a.hash.slice(1));a.hidden=Boolean(target?.hidden)}}
+$("search").addEventListener("input",search);for(const a of links)a.addEventListener("click",()=>{$("search").value="";search();links.forEach(x=>x.classList.toggle("active",x===a))});document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("search").focus()}});
+})();
+</script></body></html>
